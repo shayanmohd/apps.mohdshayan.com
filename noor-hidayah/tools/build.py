@@ -44,7 +44,7 @@ home=f'''<main id="main">
 <article class="benefit"><div><h3>Prayer tools</h3><p>See prayer times, find the Qibla direction and use the tasbih counter throughout your journey.</p></div></article>
 <article class="benefit"><div><h3>Your group, together</h3><p>View your operator’s itinerary and announcements after they reach your phone. New group information needs connectivity.</p></div></article>
 </div><a class="section-link" href="for-pilgrims.html">Explore the pilgrim app</a></section>
-<section class="showcase" id="app" aria-labelledby="app-title"><div class="wrap"><div class="intro"><h2 id="app-title">Designed for the journey.</h2><p>Real screens from the current test build, with example journey data.</p></div><div class="gallery">
+<section class="showcase" id="app" aria-labelledby="app-title"><div class="wrap"><div class="intro"><h2 id="app-title">Designed for the journey.</h2><p>Screens from the current test build, with example journey data.</p></div><div class="gallery">
 <figure>{shot('umrah','Umrah tab showing journey progress and the next reviewed ritual step.')}<figcaption><strong>Your Umrah, step by step</strong>Keep the next step and your progress close.</figcaption></figure>
 <figure>{shot('hajj','Hajj tab showing the selected journey and its reviewed phases.')}<figcaption><strong>Guidance for Hajj</strong>Follow the flow for your selected Hajj journey.</figcaption></figure>
 <figure>{shot('services','Home services for Qibla, tasbih and prayer times, with Community marked coming soon.')}<figcaption><strong>Useful everyday tools</strong>Qibla, tasbih and prayer times in one place.</figcaption></figure>

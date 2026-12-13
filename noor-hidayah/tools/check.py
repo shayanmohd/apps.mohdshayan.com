@@ -81,5 +81,9 @@ for rule in re.findall(r'\.benefit\{([^}]*)\}',css):
  assert 'grid-template-columns' not in rule,('.benefit',rule)
 for rule in re.findall(r'\.plain-list li\{([^}]*)\}',css):
  assert 'border' not in rule,('.plain-list li',rule)
+# "Real" as emphasis: the gallery line keeps its synthetic-data disclosure without it.
+index=(SITE/'index.html').read_text()
+assert 'Screens from the current test build, with example journey data.' in index
+assert not re.search(r'\breal\b',index,re.I)
 print('7 pages: links/fragments, local assets, one h1, 7 homepage sections, no script/form/analytics, no SOSA phone and no em/en dashes passed.')
-print('Design guards passed: one plain-case eyebrow, no middle dots, no start-edge bars on notices, no feature diamonds or list rules.')
+print('Design guards passed: one plain-case eyebrow, no middle dots, no start-edge bars on notices, no feature diamonds or list rules, no "real" emphasis.')
