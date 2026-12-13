@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 import json
+import re
 
 SITE=Path(__file__).resolve().parents[1]
 PAGES=['index.html','for-pilgrims.html','for-operators.html','about.html','contact.html','faq.html','terms.html']
@@ -50,4 +51,15 @@ assert len(source['sections'])==11
 assert 'Draft for legal review. Not yet in force.' in (SITE/'terms.html').read_text()
 assert '<meta name="robots" content="noindex">' in (SITE/'terms.html').read_text()
 assert 'terms.html' not in (SITE/'sitemap.xml').read_text()
+# Design guards (AI tells removed 14 December 2026). These stay fixed.
+css=(SITE/'assets/site.css').read_text()
+POLICY_DIR=SITE.parent/'privacy-policies'
+POLICIES=['noor-hidayah-privacy-policy.html','noor-hidayah-support.html','noor-hidayah-delete-account.html']
+# No tracked all-caps eyebrow. The home hero keeps its one line, in plain case.
+for name,p in parsed.items():
+ eyebrows=sum('eyebrow' in (a.get('class') or '').split() for tag,a in p.tags)
+ assert eyebrows==(1 if name=='index.html' else 0),(name,'eyebrow count',eyebrows)
+for rule in re.findall(r'\.eyebrow\{([^}]*)\}',css):
+ assert not re.search(r'letter-spacing|text-transform',rule),('.eyebrow styling',rule)
 print('7 pages: links/fragments, local assets, one h1, 7 homepage sections, no script/form/analytics, no SOSA phone and no em/en dashes passed.')
+print('Design guards passed: one plain-case eyebrow.')
