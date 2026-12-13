@@ -61,5 +61,13 @@ for name,p in parsed.items():
  assert eyebrows==(1 if name=='index.html' else 0),(name,'eyebrow count',eyebrows)
 for rule in re.findall(r'\.eyebrow\{([^}]*)\}',css):
  assert not re.search(r'letter-spacing|text-transform',rule),('.eyebrow styling',rule)
+# No middle dots in metadata lines, on the generated pages or the three policy pages.
+for name in PAGES:
+ assert '·' not in (SITE/name).read_text(),(name,'middle dot')
+for name in POLICIES:
+ text=(POLICY_DIR/name).read_text()
+ assert '·' not in text,(name,'middle dot')
+ meta=re.findall(r'<p class="meta">(.*?)</p>',text)
+ assert len(meta)==1 and re.fullmatch(r'Noor Hidayah and Noor Hidayah Partner\. Updated \d{1,2} [A-Z][a-z]+ 2026\.',meta[0]),(name,meta)
 print('7 pages: links/fragments, local assets, one h1, 7 homepage sections, no script/form/analytics, no SOSA phone and no em/en dashes passed.')
-print('Design guards passed: one plain-case eyebrow.')
+print('Design guards passed: one plain-case eyebrow, no middle dots.')
