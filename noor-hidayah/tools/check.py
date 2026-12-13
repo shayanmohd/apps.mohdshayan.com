@@ -75,5 +75,11 @@ for rule in re.findall(r'\.notice\s*\{([^}]*)\}',css):
 for name in POLICIES:
  for rule in re.findall(r'\.notice\s*\{([^}]*)\}',(POLICY_DIR/name).read_text()):
   assert 'border' not in rule,(name,'.notice border',rule)
+# No decorative diamond before the feature titles, and no start-edge rule beside the operator list.
+assert 'benefit-marker' not in css and 'benefit-marker' not in (SITE/'index.html').read_text()
+for rule in re.findall(r'\.benefit\{([^}]*)\}',css):
+ assert 'grid-template-columns' not in rule,('.benefit',rule)
+for rule in re.findall(r'\.plain-list li\{([^}]*)\}',css):
+ assert 'border' not in rule,('.plain-list li',rule)
 print('7 pages: links/fragments, local assets, one h1, 7 homepage sections, no script/form/analytics, no SOSA phone and no em/en dashes passed.')
-print('Design guards passed: one plain-case eyebrow, no middle dots, no start-edge bars on notices.')
+print('Design guards passed: one plain-case eyebrow, no middle dots, no start-edge bars on notices, no feature diamonds or list rules.')
