@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haulrest: work diary clock for AU and NZ truck drivers</title>
+<meta name="description" content="Tap Work, Break or Rest and see every Standard Hours and NZ work time limit count down, with the latest legal finish and earliest legal restart. One price, no account, works offline.">
+<style>
+@font-face { font-family: "Saira Condensed"; src: url("fonts/saira_condensed_semibold.ttf"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Saira Condensed"; src: url("fonts/saira_condensed_bold.ttf"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("fonts/source_sans_3.ttf"); font-weight: 200 900; font-display: swap; }
+:root {
+  --ash: #E9E7EA; --feather: #F6F4F6; --bitumen: #2A1A25; --dust: #5E5560; --galah: #E31CA1; --ink: #1F0716; --line: #C4BFC6;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ash: #231F27; --feather: #2F2A34; --bitumen: #EFEAEE; --dust: #B2A9B5; --line: #4C4551; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { margin: 0; background: var(--ash); color: var(--bitumen); font: 400 18px/1.6 "Source Sans 3", system-ui, sans-serif; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { font-family: "Saira Condensed", "Arial Narrow", sans-serif; font-weight: 700; line-height: 1.02; margin: 0; letter-spacing: 0.2px; }
+h1 { font-size: clamp(48px, 7vw, 88px); }
+h2 { font-size: clamp(34px, 4.4vw, 52px); }
+h3 { font-size: 26px; font-weight: 600; }
+p { margin: 0 0 14px; max-width: 62ch; }
+.btn { display: inline-block; background: var(--galah); color: var(--ink); font: 600 22px/1 "Saira Condensed", sans-serif; padding: 16px 26px; border-radius: 10px; text-decoration: none; min-height: 48px; }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--bitumen); outline-offset: 3px; }
+.btn:active { transform: translateY(1px); }
+header { padding: 18px 0; }
+header .wrap { display: flex; align-items: center; justify-content: space-between; }
+.brand { font: 700 30px/1 "Saira Condensed", sans-serif; text-decoration: none; }
+.hero { padding: 36px 0 72px; }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+.hero p.sub { font-size: 21px; margin: 22px 0 28px; color: var(--dust); max-width: 30ch; }
+.shot { width: 100%; height: auto; border-radius: 20px; display: block; border: 1px solid var(--line); background: var(--feather); }
+.band { background: var(--feather); padding: 72px 0; }
+.band .strip { margin-top: 36px; }
+.band .strip { display: grid; gap: 20px; max-width: 760px; }
+.band .strip img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
+.sec { padding: 80px 0; }
+.counts { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 36px; }
+.counts ul { list-style: none; padding: 0; margin: 14px 0 0; }
+.counts li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.counts li:last-child { border-bottom: 0; }
+.alarm { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: center; }
+.alarm .shot { max-width: 340px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 36px; align-items: start; }
+.pair .shot:nth-child(2) { margin-top: 56px; }
+.record { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.price { background: var(--feather); padding: 72px 0; }
+.price .big { font: 700 clamp(44px, 6vw, 72px)/1 "Saira Condensed", sans-serif; margin: 6px 0 18px; }
+.notice { font-size: 16px; color: var(--dust); }
+footer { padding: 36px 0 56px; font-size: 16px; color: var(--dust); }
+footer .wrap > * { margin-bottom: 8px; }
+@media (max-width: 780px) {
+  .hero .wrap, .counts, .alarm, .pair, .record { grid-template-columns: 1fr; gap: 28px; }
+  .pair .shot:nth-child(2) { margin-top: 0; }
+  .hero .shot, .alarm .shot { max-width: 320px; }
+  body { font-size: 17px; }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./">Haulrest</a></div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Your work and rest limits, counted down.</h1>
+    <p class="sub">A work diary clock for Australian and New Zealand truck and bus drivers. No account, works offline.</p>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.mohdshayan.haulrest">Get it on Google Play</a>
+  </div>
+  <img class="shot" src="shots/01-today.png" width="540" height="960" alt="Haulrest Today screen showing the Ruled Day, a break due counter and the latest legal finish">
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>The Ruled Day</h2>
+  <p style="margin-top:18px">The paper diary's ruled grid as a live strip: a cell for every quarter hour. Work is filled, a break is half height, rest is empty, and the cells up to your latest legal finish are outlined, ending in a wall with the time on it.</p>
+  <div class="strip">
+    <img src="shots/ruled-day.png" width="1040" height="350" alt="The Ruled Day for an Australian driver: dark cells for work so far, outlined cells up to the finish wall at 18:15">
+    <img src="shots/ruled-day-nz.png" width="1040" height="350" alt="The Ruled Day for a New Zealand night shift: breaks at half height, outlined cells up to the wall at 11:00">
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>What it counts</h2>
+  <div class="counts">
+    <div>
+      <h3>Australia, Standard Hours (solo)</h3>
+      <ul>
+        <li>Work and rest in any 5.5, 8, 11 and 24 hours</li>
+        <li>The 24 hour rest in 7 days</li>
+        <li>Night rest breaks in 14 days</li>
+        <li>Rounded the way the written work diary counts: work up, rest down, in quarter hours</li>
+      </ul>
+    </div>
+    <div>
+      <h3>New Zealand, work time rules</h3>
+      <ul>
+        <li>The 30 minute break after 5.5 hours</li>
+        <li>The 13 hour work day, then 10 hours of rest</li>
+        <li>The 70 hour period, then a 24 hour break</li>
+        <li>The same log, read under either rule set</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top:28px">Tap any limit to see the rule behind it and where it comes from.</p>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap alarm">
+  <img class="shot" src="shots/05-alarm.png" width="540" height="960" alt="A heads-up alarm over the Today screen: break due in 10 minutes, the latest legal moment is 09:51">
+  <div>
+    <h2>A loud alarm before every limit</h2>
+    <p style="margin-top:18px">An alarm and vibration sound 30 and 10 minutes before a limit and at the limit, and a chime tells you when you may work again. The next limit also counts down in a notification. Nothing needs a tap while you drive.</p>
+    <p class="notice">Haulrest asks you once to allow exact alarms. Without them an alert may arrive a few minutes off.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Fix a mistake and watch the limits follow</h2>
+  <p style="margin-top:18px">Move, split, add or delete any entry and every limit recalculates. The breach check lists each breach in the last 28 days with the rule it breaks and by how much.</p>
+  <div class="pair">
+    <img class="shot" src="shots/03-check.png" width="540" height="960" alt="The breach check naming a rule and the amount over">
+    <img class="shot" src="shots/06-diary.png" width="540" height="960" alt="The Diary for one day, listing each work, break and rest entry with its times">
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap record">
+  <div>
+    <h2>A record you can copy</h2>
+    <p style="margin-top:18px">A 7, 14 or 28 day PDF with a ruled strip for each day, to copy into your paper diary or logbook. Also a CSV, and a backup file that restores your log after a reinstall.</p>
+  </div>
+  <img class="shot" src="shots/04-records.png" width="540" height="960" alt="Records screen with the 14 day record preview for the paper diary">
+</div></section>
+
+<section class="price"><div class="wrap">
+  <h2>One price. No subscription.</h2>
+  <div class="big">USD 4.99</div>
+  <p>Also AUD 7.49 and NZD 7.99 on Google Play in Australia and New Zealand. One-time purchase. No ads, no subscription, no account. Works fully offline. No location, no GPS, no sign-in, no tracking.</p>
+  <p style="margin-top:22px"><a class="btn" href="https://play.google.com/store/apps/details?id=com.mohdshayan.haulrest">Get it on Google Play</a></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p class="notice">Haulrest is an advisory aid. It is not an approved electronic work diary, not a legal record and not a logbook. The paper National Driver Work Diary or NZ logbook is still required. Not affiliated with NHVR, NZTA or any government body. BFM, AFM and WA hours, two-up driving and rideshare rules are not calculated.</p>
+  <p><a href="/privacy-policies/haulrest-privacy-policy.html">Privacy policy</a></p>
+  <p>SocialSure Private Limited</p>
+</div></footer>
+</body>
+</html>
